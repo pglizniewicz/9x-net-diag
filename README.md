@@ -154,6 +154,10 @@ Assumptions about Windows 9x and where they were confirmed:
 
 ## License
 
-MIT, see [LICENSE](LICENSE). `netdiag.exe` also contains the C runtime
-of Open Watcom, linked statically, which is under the Open Watcom Public
-License.
+The code of NetDiag is under the MIT license, see [LICENSE](LICENSE).
+
+`netdiag.exe` also contains the C runtime library of Open Watcom, linked
+statically. That part is not under the MIT license but under the Sybase
+Open Watcom Public License 1.0; its source code is available under that
+license from https://github.com/open-watcom/open-watcom-v2. The program
+says the same in About and in the Comments of its version information.

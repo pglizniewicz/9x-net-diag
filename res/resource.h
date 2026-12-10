@@ -32,6 +32,8 @@
 #define IDC_ABOUT_VERSION   1015
 #define IDC_ABOUT_LABEL     1016
 #define IDC_ABOUT_URL       1017
+#define IDC_ABOUT_OWLABEL   1018
+#define IDC_ABOUT_OWURL     1019
 
 /* Context menu of the key/value lists */
 #define IDM_REGEDIT         2001
@@ -109,6 +111,7 @@
 #define IDS_ABOUT_VERSION   61
 #define IDS_ABOUT_LABEL     62
 #define IDS_OK              63
+#define IDS_ABOUT_OWLABEL   64
 
 /* Page titles: IDS_PAGE_BASE + Page (model.h) */
 #define IDS_PAGE_BASE       100

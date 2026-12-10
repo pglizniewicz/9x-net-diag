@@ -141,6 +141,7 @@ static BOOL CALLBACK about_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     static const UINT texts[] = {
         IDC_ABOUT_NAME,  IDS_APPNAME,
         IDC_ABOUT_LABEL, IDS_ABOUT_LABEL,
+        IDC_ABOUT_OWLABEL, IDS_ABOUT_OWLABEL,
         IDOK,            IDS_OK
     };
     char text[64];
@@ -154,6 +155,7 @@ static BOOL CALLBACK about_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
               (LPSTR)SI_VERSION_STR);
         SetDlgItemTextA(dlg, IDC_ABOUT_VERSION, text);
         SetDlgItemTextA(dlg, IDC_ABOUT_URL, SI_URL);
+        SetDlgItemTextA(dlg, IDC_ABOUT_OWURL, SI_OW_URL);
         return TRUE;
     case WM_COMMAND:
         if (LOWORD(wp) == IDOK || LOWORD(wp) == IDCANCEL) {

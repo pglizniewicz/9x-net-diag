@@ -11,6 +11,10 @@
 #define SI_REPORT_FMT   "2"
 /* Source code and releases; shown in About. */
 #define SI_URL          "https://github.com/pglizniewicz/9x-net-diag"
+/* The C runtime of Open Watcom is linked in: its license (Sybase Open
+ * Watcom Public License 1.0, 2.2(d)) asks for a notice in the program
+ * of where its source code is; About and VERSIONINFO show it. */
+#define SI_OW_URL       "https://github.com/open-watcom/open-watcom-v2"
 
 /* Stack of the worker thread and of the WNetOpenEnum thread; without a
  * size they get the 64 KB of the EXE header (Makefile, option stack). */

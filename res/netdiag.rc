@@ -106,8 +106,9 @@ END
 
 /* About, from the system menu of the main sheet: the icon, the name, the
  * version and the address of the source code in a read-only edit box, so
- * that it can be selected and copied. */
-IDD_ABOUT DIALOG 0, 0, 220, 86
+ * that it can be selected and copied; then the notice of the Open Watcom
+ * C runtime that is linked in, with the address of its source code. */
+IDD_ABOUT DIALOG 0, 0, 220, 144
 STYLE DS_MODALFRAME | DS_3DLOOK | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Sans Serif"
 BEGIN
@@ -125,9 +126,16 @@ BEGIN
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER | ES_LEFT |
             ES_READONLY | ES_AUTOHSCROLL,
             40, 49, 170, 12
+    CONTROL "", IDC_ABOUT_OWLABEL, "Static",
+            WS_CHILD | WS_VISIBLE | SS_LEFT | SS_NOPREFIX,
+            40, 68, 170, 34
+    CONTROL "", IDC_ABOUT_OWURL, "Edit",
+            WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER | ES_LEFT |
+            ES_READONLY | ES_AUTOHSCROLL,
+            40, 105, 170, 12
     CONTROL "", IDOK, "Button",
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON,
-            160, 66, 50, 14
+            160, 124, 50, 14
 END
 
 /* Key/value page: Browsing and System pages and all Properties pages. */
@@ -230,6 +238,7 @@ BEGIN
     IDS_ABOUT_VERSION   "Version %s"
     IDS_ABOUT_LABEL     "Source code, releases and reports of problems:"
     IDS_OK              "OK"
+    IDS_ABOUT_OWLABEL   "The program contains the C runtime library of Open Watcom, under the Sybase Open Watcom Public License 1.0. Its source code is available under that license from:"
 
     IDS_PAGE_BASE + 0   "General"
     IDS_PAGE_BASE + 1   "Driver"
@@ -259,6 +268,8 @@ BEGIN
             VALUE "OriginalFilename", "NETDIAG.EXE\0"
             VALUE "ProductName",      "NetDiag\0"
             VALUE "ProductVersion",   "26.1\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Piotr Glizniewicz, MIT License\0"
+            VALUE "Comments",         "https://github.com/pglizniewicz/9x-net-diag. Contains the C runtime library of Open Watcom, under the Sybase Open Watcom Public License 1.0; its source code is available under that license from https://github.com/open-watcom/open-watcom-v2\0"
         END
     END
     BLOCK "VarFileInfo"
