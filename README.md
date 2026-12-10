@@ -75,7 +75,8 @@ So NetDiag asks before the first share list of a run. "Always do this"
 keeps the answer, yes or no, in `HKEY_CURRENT_USER\Software\NetDiag`
 (`ListShares`, the only registry value NetDiag writes); "Ask again
 before listing shares" in the system menu of the window (Alt+Space)
-deletes it. `/report` asks nothing and does not read that answer: it
+deletes it. The same menu has About, with the version and the address
+of this repository. `/report` asks nothing and does not read that answer: it
 lists the shares only with `/shares`, which sends the Windows user name
 and password (as that response) to every computer of the list. The row
 `Shares.Listing` of the Browsing page tells which answer the run used.

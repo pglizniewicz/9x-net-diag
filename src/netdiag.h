@@ -9,6 +9,8 @@
 
 #define SI_VERSION_STR  "26.1"
 #define SI_REPORT_FMT   "2"
+/* Source code and releases; shown in About. */
+#define SI_URL          "https://github.com/pglizniewicz/9x-net-diag"
 
 /* Stack of the worker thread and of the WNetOpenEnum thread; without a
  * size they get the 64 KB of the EXE header (Makefile, option stack). */

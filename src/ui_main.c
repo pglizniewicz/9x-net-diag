@@ -136,14 +136,48 @@ static BOOL CALLBACK ask_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     return FALSE;
 }
 
+static BOOL CALLBACK about_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
+{
+    static const UINT texts[] = {
+        IDC_ABOUT_NAME,  IDS_APPNAME,
+        IDC_ABOUT_LABEL, IDS_ABOUT_LABEL,
+        IDOK,            IDS_OK
+    };
+    char text[64];
+
+    SI_UNUSED(lp);
+    switch (msg) {
+    case WM_INITDIALOG:
+        SetWindowTextA(dlg, ui_str(IDS_ABOUT_TITLE));
+        ui_set_texts(dlg, texts, SI_COUNTOF(texts) / 2);
+        s_fmt(text, sizeof(text), ui_str(IDS_ABOUT_VERSION),
+              (LPSTR)SI_VERSION_STR);
+        SetDlgItemTextA(dlg, IDC_ABOUT_VERSION, text);
+        SetDlgItemTextA(dlg, IDC_ABOUT_URL, SI_URL);
+        return TRUE;
+    case WM_COMMAND:
+        if (LOWORD(wp) == IDOK || LOWORD(wp) == IDCANCEL) {
+            EndDialog(dlg, IDOK);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
 /* The system menu of the sheet gets "Ask again before listing shares",
- * gray while no answer is remembered. */
+ * gray while no answer is remembered, and About. */
 static LRESULT CALLBACK sheet_subclass(HWND w, UINT msg, WPARAM wp,
                                        LPARAM lp)
 {
     if (msg == WM_INITMENUPOPUP && HIWORD(lp))
         EnableMenuItem((HMENU)wp, IDM_SYS_ASKSHARES, MF_BYCOMMAND
                        | (set_shares() == SET_ASK ? MF_GRAYED : MF_ENABLED));
+    if (msg == WM_SYSCOMMAND && (wp & 0xFFF0) == IDM_SYS_ABOUT) {
+        DialogBoxParamA(g_hInst, MAKEINTRESOURCE(IDD_ABOUT), w,
+                        (DLGPROC)about_proc, 0);
+        return 0;
+    }
     if (msg == WM_SYSCOMMAND && (wp & 0xFFF0) == IDM_SYS_ASKSHARES) {
         if (set_shares_put(SET_ASK))
             ui_msgbox(w, IDS_ASKAGAIN_DONE, NULL,
@@ -164,6 +198,8 @@ static void sheet_menu(HWND sheet)
         return;
     AppendMenuA(m, MF_SEPARATOR, 0, NULL);
     AppendMenuA(m, MF_STRING, IDM_SYS_ASKSHARES, ui_str(IDS_SYS_ASKSHARES));
+    AppendMenuA(m, MF_SEPARATOR, 0, NULL);
+    AppendMenuA(m, MF_STRING, IDM_SYS_ABOUT, ui_str(IDS_SYS_ABOUT));
     s_ui.sheetProc = (WNDPROC)SetWindowLongA(sheet, GWL_WNDPROC,
                                              (LONG)sheet_subclass);
 }

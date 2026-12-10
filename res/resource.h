@@ -13,6 +13,7 @@
 #define IDD_CHECKPAGE       103
 #define IDD_COMPUTERS       104
 #define IDD_ASKSHARES       105
+#define IDD_ABOUT           106
 
 #define IDC_TREE            1001
 #define IDC_LIST            1002
@@ -27,6 +28,10 @@
 #define IDC_OPEN            1011
 #define IDC_ASK_TEXT        1012
 #define IDC_ASK_ALWAYS      1013
+#define IDC_ABOUT_NAME      1014
+#define IDC_ABOUT_VERSION   1015
+#define IDC_ABOUT_LABEL     1016
+#define IDC_ABOUT_URL       1017
 
 /* Context menu of the key/value lists */
 #define IDM_REGEDIT         2001
@@ -37,6 +42,7 @@
 /* System menu of the main sheet: a multiple of 16 below 0xF000 (the low
  * four bits of WM_SYSCOMMAND belong to Windows) */
 #define IDM_SYS_ASKSHARES   0x0110
+#define IDM_SYS_ABOUT       0x0120
 
 /* Strings. All UI text lives in the STRINGTABLE; dialog templates carry
  * empty captions that the code fills in at WM_INITDIALOG. */
@@ -98,6 +104,11 @@
 #define IDS_ASKAGAIN_DONE   56
 #define IDS_SET_FAILED      57
 #define IDS_ASKING          58
+#define IDS_SYS_ABOUT       59
+#define IDS_ABOUT_TITLE     60
+#define IDS_ABOUT_VERSION   61
+#define IDS_ABOUT_LABEL     62
+#define IDS_OK              63
 
 /* Page titles: IDS_PAGE_BASE + Page (model.h) */
 #define IDS_PAGE_BASE       100
