@@ -151,3 +151,8 @@ into `.cache/watcom` and checks its SHA-256), GNU make, Python 3 and
 
 Assumptions about Windows 9x and where they were confirmed:
 [docs/VERIFY.md](docs/VERIFY.md). Planned work: [docs/TODO.md](docs/TODO.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). `netdiag.exe` contains the C runtime of
+Open Watcom, linked statically; the Open Watcom license allows that.
