@@ -179,7 +179,7 @@ typedef struct {
     /* the report header: when and where the checks ran */
     char    generated[24];  /* "YYYY-MM-DD hh:mm:ss" */
     char    computer[64];
-    char    program[48];    /* "NetDiag 0.1" */
+    char    program[48];    /* "NetDiag 26.1" */
     int     loaded;         /* 1 = read from a report file (report_parse) */
 } Model;
 

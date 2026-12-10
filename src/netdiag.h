@@ -7,7 +7,7 @@
 
 #include <windows.h>
 
-#define SI_VERSION_STR  "0.1"
+#define SI_VERSION_STR  "26.1"
 #define SI_REPORT_FMT   "2"
 
 /* Stack of the worker thread and of the WNetOpenEnum thread; without a

@@ -210,8 +210,8 @@ BEGIN
 END
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     0, 1, 0, 0
-PRODUCTVERSION  0, 1, 0, 0
+FILEVERSION     26, 1, 0, 0
+PRODUCTVERSION  26, 1, 0, 0
 FILEFLAGSMASK   0x3FL
 FILEFLAGS       0x0L
 FILEOS          VOS__WINDOWS32
@@ -223,11 +223,11 @@ BEGIN
         BLOCK "040904E4"
         BEGIN
             VALUE "FileDescription",  "Network Diagnostics\0"
-            VALUE "FileVersion",      "0.1\0"
+            VALUE "FileVersion",      "26.1\0"
             VALUE "InternalName",     "NETDIAG\0"
             VALUE "OriginalFilename", "NETDIAG.EXE\0"
             VALUE "ProductName",      "NetDiag\0"
-            VALUE "ProductVersion",   "0.1\0"
+            VALUE "ProductVersion",   "26.1\0"
         END
     END
     BLOCK "VarFileInfo"
