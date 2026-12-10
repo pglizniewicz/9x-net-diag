@@ -1,0 +1,7 @@
+.cache/
+build/
+obj/
+*.err
+*.map
+*.swp
+__pycache__/

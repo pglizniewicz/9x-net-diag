@@ -1,0 +1,175 @@
+# Imports allowed in build/netdiag.exe (checked by tools/check_imports.py).
+#
+# Format: dll!Function  [?]  # who uses it / why it is believed to be in
+# Windows 95 RTM.
+#
+# This list is curated by hand: no Windows 95 DLLs were available when it
+# was written. "Win95 API" means the function belongs to the Win32 API set
+# that the Win32 SDK documentation of the time lists as supported on
+# Windows 95. A "?" marks entries with a specific doubt; they are reported
+# as warnings. The definitive check is on a real Windows 95 RTM machine:
+# run tools/apichk.exe there (`make apichk` builds it), or start netdiag.exe,
+# which the loader refuses to start if any import is missing.
+#
+# An entry is added only when the program or the Open Watcom C runtime
+# starts to import the function.
+
+# --- Open Watcom C runtime startup and heap (clib3r.lib, static) ---
+kernel32!CloseHandle                # Win95 API; CRT file handles
+kernel32!CreateEventA               # Win95 API; CRT thread/startup data
+kernel32!ExitProcess                # Win95 API; CRT exit
+kernel32!GetACP                     # Win95 API; CRT multibyte init
+kernel32!GetCommandLineA            # Win95 API; CRT startup
+kernel32!GetCommandLineW            # CRT startup; exported by the KERNEL32.DLL of Windows 95 RTM (a stub on 9x)
+kernel32!GetCPInfo                  # Win95 API; CRT multibyte init
+kernel32!GetCurrentThreadId         # Win95 API; CRT thread data
+kernel32!GetFileType                # Win95 API; CRT handle init
+kernel32!GetModuleFileNameA         # Win95 API; CRT startup (argv[0])
+kernel32!GetModuleFileNameW         # CRT startup; exported by the KERNEL32.DLL of Windows 95 RTM (a stub on 9x)
+kernel32!GetModuleHandleA           # Win95 API; CRT startup, WinMain hInstance
+kernel32!GetOEMCP                   # Win95 API; CRT multibyte init
+kernel32!GetProcAddress             # Win95 API; CRT (GetEnvironmentStrings), network DLL loading, Toolhelp32 (process list; absent on NT 4.0)
+kernel32!GetStdHandle               # Win95 API; CRT handle init
+kernel32!GetVersion                 # Win95 API; CRT startup
+kernel32!LoadLibraryA               # Win95 API; CRT and network DLL loading (wsock32, mpr, iphlpapi, icmp, netapi32)
+kernel32!MultiByteToWideChar        # Win95 API (implemented on 9x); CRT multibyte
+kernel32!SetConsoleCtrlHandler      # Win95 API (console subsystem); CRT signal()
+kernel32!SetEnvironmentVariableA    # Win95 API; CRT putenv
+kernel32!SetStdHandle               # Win95 API; CRT handle redirection
+kernel32!SetUnhandledExceptionFilter # Win95 API; CRT exception handling
+kernel32!UnhandledExceptionFilter   # Win95 API; CRT exception handling
+kernel32!VirtualAlloc               # Win95 API; CRT near heap
+kernel32!VirtualFree                # Win95 API; CRT near heap
+kernel32!VirtualQuery               # Win95 API; CRT stack size
+kernel32!WriteFile                  # Win95 API; CRT and report file
+user32!CharUpperA                   # Win95 API; CRT multibyte upper case
+
+# --- kernel32; entries kept from SndInfo ---
+kernel32!CreateFileA                # Win95 API; report file, VxD files and SYSTEM.INI (GENERIC_READ), SNDPROBE.VXD (\\.\ path)
+kernel32!GetTickCount               # Win95 API; DOS page, wait for the DOS box
+kernel32!CreateFileMappingA         # Win95 API; shared memory for the Registry Editor messages (swap-file mapping, in the shared arena on 9x)
+kernel32!CreateProcessA             # Win95 API; starts regedit.exe and notepad.exe, PROBE.COM in a DOS box
+kernel32!GetComputerNameA           # Win95 API; report header
+kernel32!GetFileAttributesA         # Win95 API; file versions (missing file), SYSTEM.INI, SYSTEM.INI drivers
+kernel32!GetFileSize                # Win95 API; size of a report to read (report_load)
+kernel32!GetLastError               # Win95 API; CreateFileA error of a VxD file, CreateToolhelp32Snapshot error
+kernel32!GetLocalTime               # Win95 API; report header
+kernel32!GetProcessHeap             # Win95 API; mem_alloc
+kernel32!GetSystemDirectoryA        # Win95 API; System page
+kernel32!GetVersionExA              # Win95 API (OSVERSIONINFOA, 148 bytes)
+kernel32!GetWindowsDirectoryA       # Win95 API; System page, path of regedit.exe
+kernel32!GlobalAlloc                # Win95 API; clipboard
+kernel32!GlobalFree                 # Win95 API; clipboard
+kernel32!GlobalLock                 # Win95 API; clipboard
+kernel32!GlobalUnlock               # Win95 API; clipboard
+kernel32!HeapAlloc                  # Win95 API; mem_alloc
+kernel32!HeapFree                   # Win95 API; mem_free
+kernel32!HeapReAlloc                # Win95 API; mem_realloc
+kernel32!MapViewOfFile              # Win95 API; view of that mapping
+kernel32!ReadFile                   # Win95 API; VxD header and DDB, SYSTEM.INI for Notepad
+kernel32!SetFilePointer             # Win95 API; VxD header and DDB (FILE_BEGIN)
+kernel32!lstrcpynA                  # Win95 API; s_cpy
+kernel32!lstrlenA                   # Win95 API; s_len
+kernel32!Sleep                      # Win95 API; waits for the regedit window and value list, the Notepad window and text
+kernel32!UnmapViewOfFile            # Win95 API
+
+# --- advapi32 (registry, Windows 95); entries kept from SndInfo ---
+advapi32!RegCloseKey                # Win95 API
+advapi32!RegEnumKeyExA              # Win95 API; HKLM\Enum, Config Manager, class keys
+advapi32!RegEnumValueA              # Win95 API; generic value dump
+advapi32!RegOpenKeyExA              # Win95 API; KEY_READ only
+advapi32!RegQueryValueExA           # Win95 API
+
+# --- version (Windows 95 version.dll); entries kept from SndInfo ---
+version!GetFileVersionInfoA         # Win95 API; DirectX-style file versions
+version!GetFileVersionInfoSizeA     # Win95 API
+version!VerQueryValueA              # Win95 API; root block (sub-block "\") only
+
+# --- user32; entries kept from SndInfo ---
+user32!AppendMenuA                  # Win95 API; context menu of the key/value lists
+user32!CloseClipboard               # Win95 API
+user32!CreateIcon                   # Win95 API; transparent icon of the rows without a registry source
+user32!CreateIconFromResourceEx     # Win95 API; tree icon of a board from the SETUPX.DLL mini icon strip (icon image in DIB format, version 0x00030000, 16 x 16)
+user32!CreatePopupMenu              # Win95 API
+user32!DestroyMenu                  # Win95 API
+user32!EmptyClipboard               # Win95 API
+user32!DestroyIcon                  # Win95 API; tree and list icons after ImageList_ReplaceIcon copied them
+user32!EnableWindow                 # Win95 API
+user32!FindWindowA                  # Win95 API; regedit window (class RegEdit_RegEdit)
+user32!FindWindowExA                # Win95 API (available since Windows 95 and NT 4.0); regedit tree and list
+user32!GetClientRect                # Win95 API
+user32!GetCursorPos                 # Win95 API; position of the context menu
+user32!GetDlgItem                   # Win95 API
+user32!GetFocus                     # Win95 API
+user32!GetKeyState                  # Win95 API
+user32!GetParent                    # Win95 API
+user32!GetWindowLongA               # Win95 API
+user32!GetWindowRect                # Win95 API
+user32!InvalidateRect               # Win95 API
+user32!IsIconic                     # Win95 API
+user32!LoadImageA                   # Win95 API; 16x16 program icon, fallback tree and list icon
+user32!LoadCursorA                  # Win95 API
+user32!LoadStringA                  # Win95 API
+user32!MapWindowPoints              # Win95 API
+user32!MessageBoxA                  # Win95 API
+user32!OpenClipboard                # Win95 API
+user32!PostMessageA                 # Win95 API; Tab key to the regedit tree
+user32!SendMessageA                 # Win95 API
+user32!SendMessageTimeoutA          # Win95 API; messages to regedit and Notepad, SMTO_ABORTIFHUNG
+user32!SetClipboardData             # Win95 API
+user32!SetCursor                    # Win95 API
+user32!SetDlgItemTextA              # Win95 API
+user32!SetForegroundWindow          # Win95 API
+user32!SetWindowLongA               # Win95 API
+user32!SetWindowPos                 # Win95 API
+user32!SetWindowTextA               # Win95 API
+user32!ShowWindow                   # Win95 API
+user32!TrackPopupMenu               # Win95 API; TPM_RETURNCMD
+user32!WaitForInputIdle             # Win95 API; regedit and Notepad after CreateProcessA
+user32!wvsprintfA                   # Win95 API; s_fmt (no %f, max 1024 chars)
+
+# --- comctl32 4.00 (Windows 95 RTM); entries kept from SndInfo ---
+comctl32!InitCommonControls         # comctl32 4.00; InitCommonControlsEx is 4.70 and forbidden
+comctl32!ImageList_Create           # comctl32 4.00; tree and list icons, ILC_COLOR8 | ILC_MASK
+comctl32!ImageList_Destroy          # comctl32 4.00
+comctl32!ImageList_GetImageCount    # comctl32 4.00; file icons of the key/value lists
+comctl32!ImageList_Remove           # comctl32 4.00; file icons of an earlier fill
+comctl32!ImageList_ReplaceIcon      # comctl32 4.00; ImageList_AddIcon is a macro over it
+comctl32!PropertySheetA             # comctl32 4.00; headers passed with dwSize = 40
+
+# --- comdlg32 (Windows 95 RTM); entries kept from SndInfo ---
+comdlg32!GetOpenFileNameA           # Win95 comdlg32; Open a report, OPENFILENAMEA lStructSize = 76
+comdlg32!GetSaveFileNameA           # Win95 comdlg32; OPENFILENAMEA lStructSize = 76
+
+# --- shell32 (Windows 95 RTM); entries kept from SndInfo ---
+shell32!ExtractIconExA              # Win95 API; tree icons from mmsys.cpl, mmci.dll (NE) and shell32.dll, list icons from regedit.exe; negative index = resource ID
+shell32!SHGetFileInfoA              # Win95 API; Explorer icon of a file (SHFILEINFOA, 352 bytes)
+shell32!ShellExecuteExA             # Win95 API; "properties" verb with SEE_MASK_INVOKEIDLIST (SHELLEXECUTEINFOA, 60 bytes)
+
+
+# --- NetDiag: found in the export tables of the DLLs of Windows 95 RTM
+# (win95en-rtm-thor-awe32, WINDOWS\SYSTEM) ---
+kernel32!CreateThread               # worker thread of the checks, WNetOpenEnum thread
+kernel32!GetCurrentProcessId        # PID field of the SMB header
+kernel32!InterlockedExchange        # hand-over of the abandoned WNetOpenEnum job
+kernel32!WaitForSingleObject        # time limit of WNetOpenEnum, end of the worker
+user32!GetSystemMetrics             # width of the Result column
+user32!IsWindowEnabled              # Enter on the Diagnosis list
+user32!LoadBitmapA                  # status icons
+gdi32!DeleteObject                  # status icon bitmap
+comctl32!ImageList_AddMasked        # status icons
+
+# --- NetDiag: Win95 API; netdiag.exe with these imports started on
+# Windows 95 RTM (an 86Box VM, 2026-12-10; docs/VERIFY.md item 26) ---
+kernel32!SetEvent                   # Win95 API; answer of the share question to the worker
+advapi32!RegCreateKeyExA            # Win95 API; HKCU\Software\NetDiag (settings.c), KEY_SET_VALUE
+advapi32!RegDeleteValueA            # Win95 API; ListShares, "Ask again" of the system menu
+advapi32!RegSetValueExA             # Win95 API; ListShares (REG_DWORD)
+user32!CallWindowProcA              # Win95 API; subclass of the sheet for its system menu
+user32!DialogBoxParamA              # Win95 API; question before the share lists
+user32!EnableMenuItem               # Win95 API; "Ask again" gray without a remembered answer
+user32!EndDialog                    # Win95 API
+user32!GetSystemMenu                # Win95 API; "Ask again before listing shares"
+user32!IsDlgButtonChecked           # Win95 API; "Always do this"
+user32!SetFocus                     # Win95 API; No as the first focus of the question
+user32!GetLastActivePopup          # Win95 API; owner of the share question above an open Details sheet

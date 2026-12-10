@@ -1,0 +1,93 @@
+REGEDIT4
+
+; Windows 98 SE network registry for the Wine smoke test (tools/wine-smoke.sh):
+; an RTL8029 PCI card and the Dial-Up Adapter, each with TCP/IP, and
+; TCP/IP bound to Client for Microsoft Networks. The layout is that of the
+; win98se-p55t2p4-net VM (SYSTEM.DAT read with tools/creg.py). The smoke
+; test replaces the workgroup WORKGROUP with $SMOKE_WORKGROUP. The devnode of
+; the card (Status DN_STARTED | DN_DRIVER_LOADED | ..., Problem 0) is
+; added to the devnodes that Wine keeps in HKEY_DYN_DATA.
+
+[HKEY_LOCAL_MACHINE\Enum\PCI\VEN_10EC&DEV_8029&SUBSYS_00000000&REV_00\BUS_00&DEV_0B&FUNC_00]
+"Class"="Net"
+"DeviceDesc"="Realtek RTL8029(AS) PCI Ethernet NIC"
+"HardwareID"="PCI\\VEN_10EC&DEV_8029&SUBSYS_00000000&REV_00,PCI\\VEN_10EC&DEV_8029"
+"Mfg"="Realtek"
+"Driver"="Net\\0000"
+"ConfigFlags"=hex:00,00,00,00
+
+[HKEY_LOCAL_MACHINE\Enum\PCI\VEN_10EC&DEV_8029&SUBSYS_00000000&REV_00\BUS_00&DEV_0B&FUNC_00\Bindings]
+"MSTCP\\0000"=""
+
+[HKEY_LOCAL_MACHINE\Enum\Root\Net\0000]
+"Class"="Net"
+"DeviceDesc"="Dial-Up Adapter"
+"HardwareID"="*PNP8387"
+"Mfg"="Microsoft"
+"Driver"="Net\\0001"
+
+[HKEY_LOCAL_MACHINE\Enum\Root\Net\0000\Bindings]
+"MSTCP\\0001"=""
+
+[HKEY_LOCAL_MACHINE\Enum\Network\MSTCP\0000]
+"Class"="NetTrans"
+"DeviceDesc"="TCP/IP"
+"Mfg"="Microsoft"
+"Driver"="NetTrans\\0000"
+
+[HKEY_LOCAL_MACHINE\Enum\Network\MSTCP\0000\Bindings]
+"VREDIR\\0000"=""
+
+[HKEY_LOCAL_MACHINE\Enum\Network\MSTCP\0001]
+"Class"="NetTrans"
+"DeviceDesc"="TCP/IP"
+"Mfg"="Microsoft"
+"Driver"="NetTrans\\0001"
+
+[HKEY_LOCAL_MACHINE\Enum\Network\MSTCP\0001\Bindings]
+"VREDIR\\0000"=""
+
+[HKEY_LOCAL_MACHINE\Enum\Network\VREDIR\0000]
+"Class"="NetClient"
+"DeviceDesc"="Client for Microsoft Networks"
+"Mfg"="Microsoft"
+"Driver"="NetClient\\0000"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\Net\0000]
+"DriverDesc"="Realtek RTL8029(AS) PCI Ethernet NIC"
+"DeviceVxDs"="rtl8029.sys"
+"DriverDate"=" 4-23-1999"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\Net\0001]
+"DriverDesc"="Dial-Up Adapter"
+"DeviceVxDs"="pppmac.vxd"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\NetTrans\0000]
+"DriverDesc"="TCP/IP"
+"IPAddress"="0.0.0.0"
+"IPMask"="0.0.0.0"
+"DeviceVxDs"="vtcp.386,vip.386,vdhcp.386,vnbt.386"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\NetTrans\0001]
+"DriverDesc"="TCP/IP"
+"IPAddress"="0.0.0.0"
+"IPMask"="0.0.0.0"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\Class\NetClient\0000]
+"DriverDesc"="Client for Microsoft Networks"
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\VxD\VNETSUP]
+"ComputerName"="NETSMOKE"
+"Workgroup"="WORKGROUP"
+"Comment"=""
+
+[HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\VxD\MSTCP]
+"EnableDNS"="0"
+
+[HKEY_LOCAL_MACHINE\Network\Logon]
+"PrimaryProvider"="Microsoft Network"
+
+[HKEY_DYN_DATA\Config Manager\Enum\C29A5E10]
+"HardWareKey"="PCI\\VEN_10EC&DEV_8029&SUBSYS_00000000&REV_00\\BUS_00&DEV_0B&FUNC_00"
+"Status"=hex:0b,60,00,00
+"Problem"=hex:00,00,00,00
