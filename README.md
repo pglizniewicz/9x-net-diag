@@ -154,5 +154,6 @@ Assumptions about Windows 9x and where they were confirmed:
 
 ## License
 
-MIT, see [LICENSE](LICENSE). `netdiag.exe` contains the C runtime of
-Open Watcom, linked statically; the Open Watcom license allows that.
+MIT, see [LICENSE](LICENSE). `netdiag.exe` also contains the C runtime
+of Open Watcom, linked statically, which is under the Open Watcom Public
+License.
