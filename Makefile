@@ -4,7 +4,8 @@
 #                    (a symlink to a shared copy works as well)
 #   make             build build/netdiag.exe and run the import and source checks
 #   make smoke       run the Wine smoke test on a display of its own
-#                    (tools/headless.sh, kwin_wayland with a virtual output)
+#                    (tools/headless.sh: the headless.sh of 86box-vm-tools,
+#                    kwin_wayland with a virtual output)
 #   make gate-selftest  check that the import gate rejects a forbidden import
 #   make hosttest    build and run the packet parser tests with the host
 #                    gcc, ASan and UBSan
